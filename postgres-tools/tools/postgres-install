@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # PostgreSQL Installation Script
-# Usage: ./postgres-install 16,17,18
+# Usage: ./postgres-install 16,17,18,19
 # or: ./postgres-install (will prompt for version selection)
 
 set -e
@@ -17,14 +17,14 @@ usage() {
     echo "Usage: $0 [versions]"
     echo "Examples:"
     echo "  $0 16           # Install PostgreSQL 16"
-    echo "  $0 16,17,18     # Install PostgreSQL 16, 17, and 18"
+    echo "  $0 16,17,18,19     # Install PostgreSQL 16, 17, 18, and 19"
     echo "  $0              # Interactive mode (select version)"
 }
 
 # Function to validate version
 validate_version() {
     case "$1" in
-        16|17|18)
+        16|17|18|19)
             return 0
             ;;
         *)
@@ -40,15 +40,17 @@ if [ $# -eq 0 ]; then
     echo "1) PostgreSQL 16"
     echo "2) PostgreSQL 17"
     echo "3) PostgreSQL 18"
-    echo "4) All versions (16, 17, 18)"
+    echo "4) PostgreSQL 19"
+    echo "5) All versions (16, 17, 18, 19)"
     echo ""
-    read -p "Select version(s) [1-4]: " choice
+    read -p "Select version(s) [1-5]: " choice
     
     case "$choice" in
         1) VERSIONS="16" ;;
         2) VERSIONS="17" ;;
         3) VERSIONS="18" ;;
-        4) VERSIONS="16,17,18" ;;
+        4) VERSIONS="19" ;;
+        5) VERSIONS="16,17,18,19" ;;
         *)
             echo -e "${RED}Invalid selection${NC}"
             exit 1
@@ -64,7 +66,7 @@ for version in "${VERSION_ARRAY[@]}"; do
     version=$(echo "$version" | xargs) # Trim whitespace
     if ! validate_version "$version"; then
         echo -e "${RED}Error: Invalid PostgreSQL version '$version'${NC}"
-        echo "Supported versions: 16, 17, 18"
+        echo "Supported versions: 16, 17, 18, 19"
         exit 1
     fi
 done

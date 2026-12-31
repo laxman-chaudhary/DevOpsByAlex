@@ -88,7 +88,7 @@ while true; do
     case $choice in
         1)
             # Install PostgreSQL
-            read -p "Enter PostgreSQL version(s) [16,17,18 or press Enter for interactive]: " versions
+            read -p "Enter PostgreSQL version(s) [16,17,18,19 or press Enter for interactive]: " versions
             if [ -z "$versions" ]; then
                 run_script "$TOOLS_DIR/postgres-install"
             else
